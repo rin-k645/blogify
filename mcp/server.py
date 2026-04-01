@@ -1,6 +1,19 @@
+import json
+from datetime import datetime
+from pathlib import Path
+
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("blogify")
+
+CONFIG_PATH = Path(__file__).parent / "config.json"
+
+
+def _load_config() -> dict:
+    if CONFIG_PATH.exists():
+        with open(CONFIG_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
 
 STYLES = {
     "tech": "기술 블로그",
@@ -91,6 +104,37 @@ def build_classify_prompt(conversation: str) -> str:
 {conversation}
 
 유형 (tutorial / concept / troubleshooting / idea 중 하나)과 그 이유를 한 줄로 설명해줘."""
+
+
+@mcp.tool()
+def save_markdown(content: str, filename: str = "") -> str:
+    """
+    블로그 초안을 config.json의 output_dir 경로에 마크다운 파일로 저장합니다.
+    output_dir가 비어있으면 저장하지 않습니다.
+
+    Args:
+        content: 저장할 마크다운 내용
+        filename: 파일명 (확장자 제외). 비워두면 날짜(YYYY-MM-DD)로 자동 생성
+    """
+    config = _load_config()
+    output_dir = config.get("output_dir", "").strip()
+
+    if not output_dir:
+        return "output_dir가 설정되지 않아 파일을 저장하지 않습니다. mcp/config.json에 output_dir를 설정해주세요."
+
+    path = Path(output_dir)
+    path.mkdir(parents=True, exist_ok=True)
+
+    base = filename.strip() if filename.strip() else datetime.now().strftime("%Y-%m-%d")
+    file_path = path / f"{base}.md"
+
+    counter = 1
+    while file_path.exists():
+        file_path = path / f"{base}-{counter}.md"
+        counter += 1
+
+    file_path.write_text(content, encoding="utf-8")
+    return f"저장 완료: {file_path}"
 
 
 if __name__ == "__main__":
