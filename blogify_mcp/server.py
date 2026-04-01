@@ -6,7 +6,7 @@ from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("blogify")
 
-CONFIG_PATH = Path(__file__).parent / "config.json"
+CONFIG_PATH = Path.home() / ".config" / "blogify" / "config.json"
 
 
 def _load_config() -> dict:
@@ -120,7 +120,7 @@ def save_markdown(content: str, filename: str = "") -> str:
     output_dir = config.get("output_dir", "").strip()
 
     if not output_dir:
-        return "output_dir가 설정되지 않아 파일을 저장하지 않습니다. mcp/config.json에 output_dir를 설정해주세요."
+        return "output_dir가 설정되지 않아 파일을 저장하지 않습니다. ~/.config/blogify/config.json에 output_dir를 설정해주세요."
 
     path = Path(output_dir)
     path.mkdir(parents=True, exist_ok=True)
@@ -137,5 +137,9 @@ def save_markdown(content: str, filename: str = "") -> str:
     return f"저장 완료: {file_path}"
 
 
-if __name__ == "__main__":
+def main():
     mcp.run()
+
+
+if __name__ == "__main__":
+    main()
