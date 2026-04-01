@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "blogify": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/rin-k645/blogify", "blogify-mcp"]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "blogify",
+  "owner": {
+    "name": "rin-k645"
+  },
+  "metadata": {
+    "description": "Claude 대화를 블로그 포스트 초안으로 자동 변환하는 MCP 플러그인"
+  },
+  "plugins": [
+    {
+      "name": "blogify",
+      "source": "./",
+      "description": "Claude 대화를 블로그 포스트 초안으로 자동 변환. /blogify:blog, /blogify:classify, /blogify:setup 커맨드 제공",
+      "version": "0.1.0",
+      "author": {
+        "name": "rin-k645"
+      },
+      "homepage": "https://github.com/rin-k645/blogify",
+      "repository": "https://github.com/rin-k645/blogify",
+      "license": "MIT",
+      "keywords": ["blog", "writing", "markdown", "mcp"]
+    }
+  ]
+}
