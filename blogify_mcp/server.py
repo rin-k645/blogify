@@ -137,6 +137,25 @@ def save_markdown(content: str, filename: str = "") -> str:
     return f"저장 완료: {file_path}"
 
 
+@mcp.tool()
+def set_output_dir(path: str) -> str:
+    """
+    블로그 초안 저장 경로를 설정합니다.
+    ~/.config/blogify/config.json에 output_dir를 저장합니다.
+
+    Args:
+        path: 저장할 디렉터리 경로
+    """
+    config = _load_config()
+    config["output_dir"] = path.strip()
+
+    CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with open(CONFIG_PATH, "w", encoding="utf-8") as f:
+        json.dump(config, f, ensure_ascii=False, indent=2)
+
+    return f"저장 경로가 설정되었습니다: {path}"
+
+
 def main():
     mcp.run()
 
