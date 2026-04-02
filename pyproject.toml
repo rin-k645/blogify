@@ -5,6 +5,7 @@ description = "MCP server that converts Claude conversations into blog post draf
 requires-python = ">=3.10"
 dependencies = [
     "mcp[cli]",
+    "markdown2>=2.4",
 ]
 
 [project.scripts]
